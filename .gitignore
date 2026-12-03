@@ -1,5 +1,6 @@
 # Working documents (not for deployment)
 plans/
+.taste-skill/
 
 # IDE files
 .idea/

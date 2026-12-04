@@ -24,12 +24,17 @@
 
   function updateThemeColor() {
     var dark = effectiveIsDark();
-    var color = null;
-    try { color = getComputedStyle(document.documentElement).getPropertyValue('--bg-start').trim(); } catch (e) { }
-    if (!color) color = dark ? '#061021' : '#f5f8fb';
+    // the scheme on show, for what CSS colours alone cannot switch (the homepage's map tiles)
+    document.documentElement.setAttribute('data-scheme', dark ? 'dark' : 'light');
     var meta = document.querySelector('meta[name="theme-color"]');
+    var color = null;
+    // a page can name its own pair: <meta name="theme-color" data-light="#.." data-dark="#..">
+    if (meta && meta.getAttribute('data-dark')) color = meta.getAttribute(dark ? 'data-dark' : 'data-light');
+    try { if (!color) color = getComputedStyle(document.documentElement).getPropertyValue('--bg-start').trim(); } catch (e) { }
+    if (!color) color = dark ? '#061021' : '#f5f8fb';
     if (!meta) { meta = document.createElement('meta'); meta.name = 'theme-color'; document.head.appendChild(meta); }
     meta.content = color;
+    try { document.dispatchEvent(new Event('themechange')); } catch (e) { }
   }
 
   function updateToggleUI(mode) {

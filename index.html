@@ -1,127 +1,251 @@
 <!doctype html>
-<html lang="en" data-type="software" data-motion data-buttons="solid" data-radius="soft">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="page-type" content="software">
-  <meta name="site-kind" content="software">
-  <title>Unspool and studio projects | Roko Games</title>
-  <meta name="description" content="Explore mechanical watch faces, Unspool, Rash Racer, UniPDI and RetroTennis from Roko Games, an independent product studio in Visakhapatnam, India.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Roko Games">
-  <meta property="og:title" content="Unspool and studio projects | Roko Games">
-  <meta property="og:description" content="Mechanical watch faces, arcade games and tools for drivers, built in Visakhapatnam, India.">
-  <meta property="og:image" content="https://roko.co.in/assets/portfolio/studio-social.jpg">
-  <meta property="og:image:alt" content="Unspool drive replay from Roko Games">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:url" content="https://roko.co.in/">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Roko Games — Studio portfolio">
-  <meta name="twitter:description" content="Explore the studio’s watch faces, games and driving apps.">
-  <meta name="twitter:image" content="https://roko.co.in/assets/portfolio/studio-social.jpg">
-  <meta name="theme-color" content="#f7f6ef">
-  <link rel="canonical" href="https://roko.co.in/">
-  <link rel="icon" type="image/png" href="assets/logo.png">
-  <link rel="preload" as="font" href="assets/portfolio/outfit-variable.woff2" type="font/woff2" crossorigin>
-  <script src="assets/portfolio/unspool/drive.js" defer></script>
-  <script src="assets/js/replay.js" defer></script>
-  <script src="assets/watch/layers.js" defer></script>
-  <script src="assets/watch/dials.js" defer></script>
-  <script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Roko Games: watch faces, games and drive apps from Visakhapatnam</title>
+<meta name="description" content="A two-person studio making Unspool, an Android drive recorder, the Slotted, Indigo and Time machine watch faces for Wear OS, Rash Racer and UniPDI.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Roko Games">
+<meta property="og:title" content="Roko Games: watch faces, games and drive apps from Visakhapatnam">
+<meta property="og:description" content="Mechanical watch faces for Wear OS, racing games for the wrist and Unspool, a drive recorder for Android.">
+<meta property="og:image" content="https://roko.co.in/share.jpg">
+<meta property="og:url" content="https://roko.co.in/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://roko.co.in/">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<meta name="theme-color" content="#0B1020" data-light="#F6EFE1" data-dark="#0B1020">
+<script>
+  /* the saved theme before the first paint; assets/js/theme.js keeps it in step after that */
+  (function () {
+    var h = document.documentElement;
     try {
-      const theme = localStorage.getItem('site_theme');
-      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
-    } catch {}
-    document.documentElement.classList.add('m-enter');
-    setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
-  </script>
-  <link rel="stylesheet" href="assets/watch/exhibit.css">
-  <link rel="stylesheet" href="assets/css/studio.css">
-  <link rel="stylesheet" href="assets/motion/motion.css">
-  <script src="assets/js/theme.js" defer></script>
-  <script src="assets/js/studio.js" defer></script>
-  <script src="assets/motion/motion.js" type="module"></script>
-  <script src="assets/moments/moments.js" type="module"></script>
+      var t = localStorage.getItem('site_theme');
+      if (t === 'light' || t === 'dark') h.setAttribute('data-theme', t);
+      var dark = t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+      h.setAttribute('data-scheme', dark ? 'dark' : 'light');
+    } catch (e) { }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="preload" as="image" href="assets/media/unspool/lap-timing.webp" fetchpriority="high">
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header class="mast">
-    <div class="wrap mast-inner">
-      <a class="wordmark" href="index.html" aria-label="Roko Games home"><img src="assets/logo.png" width="42" height="42" alt="">Roko Games</a>
-      <nav class="mast-nav" id="site-menu" aria-label="Main">
-        <a href="projects/">Projects</a><a href="#about">Studio</a><a href="blog/">Journal</a>
-        <a class="mobile-contact" href="#contact">Contact</a>
-      </nav>
-      <div class="mast-actions">
-        <div data-theme-toggle-container></div>
-        <a class="btn contact-btn" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
-        <button type="button" id="menu-toggle" aria-controls="site-menu" aria-expanded="false" hidden>Menu</button>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap top__bar">
+    <a class="brand" href="#main"><img src="assets/logo.png" width="32" height="32" alt="">Roko Games</a>
+    <nav class="top__links" aria-label="Main">
+      <a href="#unspool">Unspool</a>
+      <a href="#watches">Watch faces</a>
+      <a href="#racing">Racing</a>
+      <a href="#unipdi">UniPDI</a>
+      <a href="#journal">Journal</a>
+    </nav>
+    <div class="top__end">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon icon-system" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6h18M3 18h18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="7" y="8" width="10" height="8" rx="1" stroke="currentColor" stroke-width="1.5"/></svg>
+        <svg class="icon icon-dark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="icon icon-light" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"/><path d="M12 2v1.5M12 20.5V22M4.2 4.2l1.06 1.06M18.74 18.74l1.06 1.06M2 12h1.5M20.5 12H22M4.2 19.8l1.06-1.06M18.74 5.26l1.06-1.06" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span>System</span>
+      </button>
+      <a class="btn btn--primary" href="mailto:gskskiran@gmail.com?subject=Hello%20Roko%20Games">Email the studio</a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open the menu">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="menu wrap" id="menu" aria-label="Menu" hidden>
+    <a href="#unspool">Unspool</a>
+    <a href="#watches">Watch faces</a>
+    <a href="#racing">Racing</a>
+    <a href="#unipdi">UniPDI</a>
+    <a href="#journal">Journal</a>
+    <a class="btn btn--primary" href="mailto:gskskiran@gmail.com?subject=Hello%20Roko%20Games">Email the studio</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero__grid">
+      <div>
+        <p class="eyebrow rise">Wear OS · Android · Browser</p>
+        <h1 class="rise rise--2" id="hero-h">Watch faces, games and drive apps</h1>
+        <p class="hero__lead rise rise--3">A two-person studio in Visakhapatnam making mechanical watch faces for Wear OS, racing games for the wrist and Unspool, a drive recorder for Android.</p>
+        <div class="hero__actions rise rise--4">
+          <a class="btn btn--primary" href="mailto:gskskiran@gmail.com?subject=Hello%20Roko%20Games">Email the studio<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn--ghost" href="#unspool">Replay a kart lap</a>
+        </div>
+      </div>
+      <!-- Unspool's own screens (tools/media/build.py: screens). The front phone takes the screen recording
+           of a replay when it arrives, as <video muted playsinline loop> with this still as its poster. -->
+      <div class="phones">
+        <div class="phone phone--back"><img src="assets/media/unspool/route.webp" width="600" height="1066" alt="Unspool's route view: a recorded drive drawn in 3D and coloured by acceleration, with the replay controls"></div>
+        <div class="phone phone--front"><img src="assets/media/unspool/lap-timing.webp" width="600" height="1066" fetchpriority="high" alt="Unspool's lap timer: the running lap in orange, the speed, and the best and last laps"></div>
       </div>
     </div>
-  </header>
-  <main id="main">
-    <section class="drive-hero hero" data-enter aria-labelledby="hero-title">
-      <div class="wrap">
-        <div class="drive-intro"><div><p class="platform-line">Android <span>/</span> Drive journal</p><h1 id="hero-title">Unspool</h1></div>
-          <div class="drive-deck"><p>Follow a drive from San Francisco to Colma. Scrub the route to see where the driver gained speed on Interstate 280.</p><a class="underlink" href="projects/#unspool">Inside Unspool ↗</a></div></div>
-        <div class="replay" id="replay">
-          <div class="run-header"><strong>I–280 drive</strong><span>Toyota RAV4 · 7.36 km</span></div>
-          <div class="plot-layout">
-            <div class="plot"><img class="plot-still" src="assets/portfolio/unspool/route-still.webp" width="1040" height="350" alt="Recorded I–280 route with speed drawn above the road"><canvas aria-label="Interactive route of the I–280 demo. The marker follows the selected time."></canvas></div>
-            <dl class="meters"><div><dt>Speed</dt><dd><b id="drive-speed">77</b><small>km/h</small></dd></div><div><dt>Distance</dt><dd><b id="drive-distance">1.75</b><small>km</small></dd></div></dl>
-          </div>
-          <div class="transport"><button type="button" aria-pressed="false">Play drive</button><span class="rate">12×</span><label class="sr-only" for="scrub">Scrub through the drive</label><input id="scrub" type="range" min="0" max="504" value="190" step="1"><span class="time"><output id="drive-time">3:10</output> / 8:24</span></div>
-          <div class="run-credit"><span>Recorded demo · <a href="assets/portfolio/unspool/DATA-LICENSE.txt">comma2k19 by comma.ai</a></span><a href="#projects">More studio work ↓</a></div>
-        </div>
-      </div>
-    </section>
-    <section class="watch-room section" id="projects"><div class="wrap">
-      <div class="watch-intro"><div><p class="platform-line">Wear OS</p><h2>Mechanical watch faces</h2></div><div><p>Two dials showing your local time. Look through the cutaways to see the gear train turn.</p><a class="underlink" href="projects/#watch-faces">Explore the faces ↗</a></div></div>
-      <div class="watch-pair"><article><roko-watch face="slotted" role="img" aria-label="Slotted dial showing local time"><img src="assets/watch/slotted-still.webp" width="600" height="600" alt="Slotted green and bronze dial" loading="lazy"></roko-watch><h3>Slotted</h3></article>
-      <article><roko-watch face="indigo" role="img" aria-label="Indigo dial showing local time"><img src="assets/watch/indigo-still.webp" width="600" height="600" alt="Indigo fish-scale dial" loading="lazy"></roko-watch><h3>Indigo</h3></article></div>
-      <button id="dial-motion" type="button" hidden>Pause dials</button>
-    </div></section>
-    <section class="race-room section" id="games"><div class="wrap">
-      <div class="race-heading"><div><p class="platform-line">Arcade racing</p><h2>Rash Racer</h2></div><a class="underlink" href="projects/#rash-racer">Explore the builds ↗</a></div>
-      <a href="projects/#rash-racer" class="race-panorama"><img src="assets/portfolio/rash-racer-web.webp" width="1366" height="850" loading="lazy" alt="A motorcycle race along Palm Straight in the browser game"></a>
-    </div></section>
-    <section class="fieldwork section" id="labs" aria-labelledby="labs-heading">
-      <div class="wrap lab-grid">
-        <div class="lab-copy"><p class="eyebrow"><i aria-hidden="true"></i> Roko Labs <span>/</span> Validation build</p><h2 id="labs-heading">UniPDI</h2><p class="lab-subhead">A workbench for buying used vehicles.</p><p>Take a car or bike through an inspection, compare findings across your shortlist, and keep a report from each visit.</p><a class="underlink" href="projects/#unipdi">Explore UniPDI <span aria-hidden="true">↗</span></a></div>
-        <a class="workbench" href="projects/#unipdi" aria-label="Explore the UniPDI inspection workbench and visit report">
-          <img class="wide-app" src="assets/portfolio/unipdi-workbench.webp" width="1366" height="900" alt="The UniPDI evaluation workbench with a sample car" loading="lazy">
-          <img class="phone-app" src="assets/portfolio/unipdi-report.webp" width="390" height="844" alt="A visit report for a sample motorcycle" loading="lazy">
-        </a>
-      </div>
-    </section>
-    <section class="studio-section section" id="about" aria-labelledby="studio-heading" data-moment="iris-opens">
-      <div class="wrap">
-        <div class="studio-grid"><div>
-          <h2 id="studio-heading">Built in<br><em>Visakhapatnam.</em></h2>
-        </div><div class="story" id="tech"><p>Roko Games began with a paddle game for the wrist. The same interest in motion now runs through our mechanical dials, motorcycle games and drive recorder.</p>
-          <p>G.S.K.S. Kiran leads development. Co-founder G. Gayathri leads communications. The studio was founded in January 2026 and incubated at IMAGE CoE, STPI Hyderabad.</p></div></div>
-        <div class="archive" id="demo"><div class="archive-art"><img src="assets/portfolio/retrotennis-retro.webp" width="450" height="450" alt="The blue ball and two paddles in RetroTennis" loading="lazy"></div>
-          <div><p class="eyebrow">From the archive <span>/</span> Wear OS</p><h3>RetroTennis</h3><p>Our early arcade game put the paddle on your wrist. A tilt moves it around the edge of a circular court.</p></div>
-          <a class="underlink" href="projects/#retrotennis">Explore RetroTennis <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-    <section class="journal section" id="blogs" aria-labelledby="journal-heading">
-      <div class="wrap journal-inner">
-        <div><h2 id="journal-heading">Studio journal</h2><a class="underlink" href="blog/">Browse the journal <span aria-hidden="true">↗</span></a></div>
-        <div class="journal-links">
-          <a href="blog/cpu-cache-explained/"><span class="eyebrow">CPU architecture</span><strong>What is CPU cache?</strong><span class="end-arrow" aria-hidden="true">↗</span></a>
-          <a href="blog/psu-buying-guide/"><span class="eyebrow">Hardware guide</span><strong>Choosing a power supply</strong><span class="end-arrow" aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer id="contact">
+  </section>
+
+  <section class="section" id="unspool" aria-labelledby="unspool-h">
     <div class="wrap">
-      <div class="footer-top"><div><p class="eyebrow">Contact the studio</p><a class="email" href="mailto:gskskiran@gmail.com">gskskiran@gmail.com <span aria-hidden="true">↗</span></a></div><a class="footer-phone" href="tel:+919951055918">+91 99510 55918</a></div>
-      <div class="footer-bottom"><span>© 2026 Roko Games Private Limited</span><nav aria-label="Privacy policies"><a href="privacypolicy/">RetroTennis privacy</a><a href="unspool/privacy/">Unspool privacy</a></nav></div>
+      <div class="head">
+        <h2 id="unspool-h">Unspool timed a kart lap to within 0.2 seconds</h2>
+        <div>
+          <p>We drove three laps of a kart track with Unspool recording on an Android phone, while the track’s transponder timed the same laps. Press a lap to replay it on the map.</p>
+          <a class="link" href="unspool/privacy/">Unspool privacy policy</a>
+        </div>
+      </div>
+      <div class="kart" data-kart="map" data-leaflet-css="assets/vendor/leaflet/leaflet.css" data-leaflet-js="assets/vendor/leaflet/leaflet.js">
+        <div class="kart__map" role="img" aria-label="Map of the kart track with the recorded route coloured by speed"><canvas></canvas><div class="kart-map"></div></div>
+        <div class="kart__side">
+          <div class="read" aria-live="off">
+            <div><span>Now on</span><output data-kart-lap>Lap 3</output></div>
+            <div><span>km/h</span><output data-kart-speed>0</output></div>
+            <div><span>Lap time</span><output data-kart-clock>0:00</output></div>
+          </div>
+          <table class="laps">
+            <thead><tr><th scope="col">Lap</th><th scope="col">Unspool</th><th scope="col">Transponder</th></tr></thead>
+            <tbody>
+              <tr data-lap="1"><td><button type="button">Lap 1</button></td><td>1:45.013</td><td>1:45.010</td></tr>
+              <tr data-lap="2"><td><button type="button">Lap 2</button></td><td>1:40.324</td><td>1:40.496</td></tr>
+              <tr data-lap="3"><td><button type="button">Lap 3</button></td><td class="best">1:36.718</td><td>1:36.580</td></tr>
+            </tbody>
+          </table>
+          <div class="ctl">
+            <label for="kart-scrub">Move through the session</label>
+            <input id="kart-scrub" type="range" min="0" max="495" value="0" step="1">
+            <button class="btn btn--ghost" type="button" data-kart-play aria-pressed="false">Play the replay</button>
+          </div>
+        </div>
+      </div>
     </div>
-  </footer>
+  </section>
+
+  <section class="section band" id="watches" aria-labelledby="watches-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="watches-h">Mechanical watch faces for Wear OS</h2>
+        <p>Slotted and Time machine run from the faces’ own layers and keep your time. Their gears and second hands step once a second, as they do on the watch.</p>
+      </div>
+      <div class="dials">
+        <article class="dial">
+          <div class="dial__frame"><roko-watch face="slotted" role="img" aria-label="The Slotted dial showing your local time"><img src="assets/watch/slotted-still.webp" width="600" height="600" alt="" loading="lazy"></roko-watch></div>
+          <div><h3>Slotted</h3><p>A green dial cut open over a bronze rotor and the gear train.</p></div>
+        </article>
+        <article class="dial">
+          <!-- the Blender light-sweep render (tools/media/build.py, indigo); its pause disc is the dials' own (dials.js) -->
+          <div class="dial__frame" data-loop-frame data-loop-shared data-loop-name="the watch faces"><video data-loop muted playsinline loop preload="none" width="540" height="540" poster="assets/media/watch/indigo-light.webp" aria-label="The Indigo dial as the light goes once round it"><source src="assets/media/watch/indigo-light.webm" type="video/webm"><source src="assets/media/watch/indigo-light.mp4" type="video/mp4"></video></div>
+          <div><h3>Indigo</h3><p>Blue scales modelled in Blender. The light circles the dial once a day, shown here in ten seconds.</p></div>
+        </article>
+        <article class="dial">
+          <div class="dial__frame"><roko-watch face="timemachine" role="img" aria-label="The Time machine dial showing your local time"><img src="assets/watch/timemachine-still.webp" width="600" height="600" alt="" loading="lazy"></roko-watch></div>
+          <div><h3>Time machine</h3><p>Heart rate on a three-digit drum, the weekday on a strip.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="racing" aria-labelledby="racing-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="racing-h">Rash Racer, a motorcycle race on your wrist</h2>
+        <p>On the watch, tilt to steer through traffic. In the browser, race for the line and take the bike back to the workshop. Rash Racer is the working title.</p>
+      </div>
+      <div class="pair">
+        <div class="media media--clip" data-loop-frame data-loop-name="the watch race">
+          <video data-loop muted playsinline loop preload="none" poster="assets/media/rash/watch-race.webp" aria-label="Rash Racer running on a watch, the bike weaving through traffic"><source src="assets/media/rash/watch-race.webm" type="video/webm"><source src="assets/media/rash/watch-race.mp4" type="video/mp4"></video>
+        </div>
+        <div class="media">
+          <img src="assets/portfolio/rash-racer-web-720.webp" srcset="assets/portfolio/rash-racer-web-720.webp 720w, assets/portfolio/rash-racer-web.webp 1366w" sizes="(max-width: 719px) 100vw, (max-width: 1023px) 56vw, 780px" width="1366" height="850" loading="lazy" alt="The browser build of Rash Racer: a motorcycle race along a coastal straight">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="unipdi" aria-labelledby="unipdi-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="unipdi-h">UniPDI checks a used car or bike before you buy</h2>
+        <div>
+          <p>Take a vehicle through the inspection, compare what you found across your shortlist and keep a report from each visit. A validation build, tested in private.</p>
+          <a class="link" href="projects/#unipdi">See UniPDI in the catalogue</a>
+        </div>
+      </div>
+      <div class="media pdi">
+        <img class="wide" src="assets/portfolio/unipdi-workbench-720.webp" srcset="assets/portfolio/unipdi-workbench-720.webp 720w, assets/portfolio/unipdi-workbench.webp 1366w" sizes="(max-width: 719px) 100vw, 940px" width="1366" height="900" loading="lazy" alt="The UniPDI evaluation workbench with a car under inspection">
+        <img class="phone-shot" src="assets/portfolio/unipdi-report.webp" width="390" height="844" loading="lazy" alt="A UniPDI visit report for a motorcycle on a phone">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="studio" aria-labelledby="studio-h">
+    <div class="wrap studio">
+      <h2 id="studio-h">Built in Visakhapatnam</h2>
+      <div>
+        <p>Sudha Kiran G leads development and G. Gayathri leads communications.</p>
+        <dl class="facts">
+          <div><dt>Founded</dt><dd>January 2026</dd></div>
+          <div><dt>Incubated at</dt><dd>IMAGE CoE, STPI Hyderabad</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="journal" aria-labelledby="journal-h">
+    <div class="wrap">
+      <div class="head"><h2 id="journal-h">RetroTennis and the studio journal</h2></div>
+      <div class="cards">
+        <article class="card">
+          <h3><a href="projects/#retrotennis">Steer a paddle with your wrist</a></h3>
+          <p>RetroTennis, our first Wear OS game: the paddle runs round a circular court.</p>
+          <div class="card__media card__media--retro" data-loop-frame data-loop-name="the RetroTennis clip">
+            <video data-loop muted playsinline loop preload="none" poster="assets/media/retro/pronation.webp" aria-label="A wrist turning to move the RetroTennis paddle"><source src="assets/media/retro/pronation.webm" type="video/webm"><source src="assets/media/retro/pronation.mp4" type="video/mp4"></video>
+          </div>
+        </article>
+        <article class="card">
+          <h3><a href="blog/cpu-cache-explained/">What is CPU cache?</a></h3>
+          <p>How L1, L2 and L3 cache work, and why SRAM sits closer to the cores than DRAM.</p>
+          <div class="card__media"><img src="assets/media/journal/cpu-cache.webp" width="538" height="340" loading="lazy" alt="A processor die photograph"></div>
+        </article>
+        <article class="card">
+          <h3><a href="blog/psu-buying-guide/">What to check when buying a PSU</a></h3>
+          <p>Wattage, efficiency ratings, connectors and airflow before you choose a power supply.</p>
+          <div class="card__media"><img src="assets/media/journal/psu-guide.webp" width="800" height="566" loading="lazy" alt="A power supply seen from above"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot" id="contact" aria-labelledby="contact-h">
+  <div class="wrap">
+    <div class="foot__cta">
+      <div>
+        <h2 id="contact-h">Write to the studio</h2>
+        <p>Playtests, press and partnerships.</p>
+      </div>
+      <a class="btn btn--primary" href="mailto:gskskiran@gmail.com?subject=Hello%20Roko%20Games">Email the studio<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="foot__cols">
+      <div><a class="brand" href="#main"><img src="assets/logo.png" width="40" height="40" alt="">Roko Games</a></div>
+      <div><h3>Projects</h3><ul><li><a href="#unspool">Unspool</a></li><li><a href="#watches">Watch faces</a></li><li><a href="#racing">Racing</a></li><li><a href="#unipdi">UniPDI</a></li></ul></div>
+      <div><h3>Studio</h3><ul><li><a href="#studio">About</a></li><li><a href="#journal">Journal</a></li><li><a href="projects/">Catalogue</a></li></ul></div>
+      <div><h3>Privacy</h3><ul><li><a href="unspool/privacy/">Unspool</a></li><li><a href="privacypolicy/">RetroTennis</a></li></ul></div>
+    </div>
+    <div class="foot__legal"><span>© 2026 Roko Games Private Limited</span><span>Map data © OpenStreetMap contributors</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/home.js" defer></script>
+<script src="assets/media/unspool/kart.js" defer></script>
+<script src="assets/js/kart-replay.js" defer></script>
+<script src="assets/js/loop-video.js" defer></script>
+<script src="assets/watch/layers.js" defer></script>
+<script src="assets/watch/dials.js" defer></script>
 </body>
 </html>

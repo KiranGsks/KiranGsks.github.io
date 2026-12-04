@@ -143,3 +143,7 @@ footer { border-top: 1px solid var(--line) }
 
 .drive-captures { margin: 0 }
 .drive-captures figcaption { color: #b9c9ce; margin-top: 10px; font-size: .9rem }
+
+/* three faces since Time machine joined; the wrist clip from assets/media */
+@media (min-width: 700px) { .watch-exhibit { grid-template-columns: repeat(3, 1fr) } }
+.watch-race video { display: block; width: min(70%, 260px); height: auto; margin-block: 12px; border-radius: 14px; background: #111 }
